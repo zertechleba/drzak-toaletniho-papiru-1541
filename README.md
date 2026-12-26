@@ -2,6 +2,10 @@
 
 Nástěnný držák toaletního papíru pro 3D tisk, inspirovaný disketovou mechanikou 1541 k počítači Commodore 64. Papír vyjíždí štěrbinou na disketu.
 
+![Animace: vytažení papíru a výměna role](docs/animace.gif)
+
+*Animace je ilustrace, ne záznam skutečného výrobku.*
+
 ![Náhled držáku](docs/nahled.png)
 
 > **Návrh zatím nikdo nevytiskl.** Pevnost je jen spočítaná. Před použitím ho nechte zkontrolovat někým, kdo tomu rozumí.
