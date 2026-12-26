@@ -2,6 +2,8 @@
 
 Návrh zatím nikdo nevytiskl. Začněte malými díly a vyzkoušejte, jak pasují, než pustíte velkou skříň.
 
+![Animace sestavení krok za krokem](sestaveni.gif)
+
 ## 1. Co budete potřebovat
 
 - PETG: béžový (skříň, čelo, hřídel), tmavě hnědý nebo černý (mechanika, páčka, štítek), trochu krémového na nápis a zbytky zeleného a červeného na kontrolky

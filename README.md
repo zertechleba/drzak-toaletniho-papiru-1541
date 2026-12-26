@@ -21,6 +21,10 @@ Nástěnný držák toaletního papíru pro 3D tisk, inspirovaný disketovou mec
 | Podpory | nejsou potřeba |
 | Montáž | 4 vruty se zápustnou hlavou, rozteč 146 × 96 mm |
 
+## Sestavení
+
+![Animace sestavení krok za krokem](docs/sestaveni.gif)
+
 **[Návod na tisk, sestavení a montáž](docs/NAVOD.md)** ([PDF](docs/navod.pdf))
 
 ## Co je v repozitáři
