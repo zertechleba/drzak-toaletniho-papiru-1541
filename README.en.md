@@ -8,6 +8,8 @@ A 3D-printable, wall-mounted toilet paper holder inspired by the 1541 floppy dis
 
 *The animation is an illustration, not footage of a real print.*
 
+**[▶ Interactive 3D view](https://zertechleba.github.io/drzak-toaletniho-papiru-1541/?lang=en)**: rotate the model, pull the paper, change the roll or play the assembly.
+
 ![Preview of the holder](docs/nahled.png)
 
 > **Nobody has printed this design yet.** Its strength has only been calculated. Have someone qualified check it before you use it.
@@ -37,7 +39,7 @@ A 3D-printable, wall-mounted toilet paper holder inspired by the 1541 floppy dis
 | [`3mf/`](3mf) | plates laid out for a 256 × 256 mm bed (Bambu Lab P1S), single color |
 | [`step/`](step) | parts and the full assembly for editing in CAD (Fusion, FreeCAD, Onshape…) |
 | [`zdroj/`](zdroj) | parametric source of the model, in the Partdown text format |
-| [`docs/`](docs) | guides and images |
+| [`docs/`](docs) | guides, images and the interactive view (uses [three.js](https://threejs.org), MIT license) |
 
 To get everything at once, use **Code → Download ZIP**.
 

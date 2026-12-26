@@ -8,6 +8,8 @@ Nástěnný držák toaletního papíru pro 3D tisk, inspirovaný disketovou mec
 
 *Animace je ilustrace, ne záznam skutečného výrobku.*
 
+**[▶ Interaktivní 3D náhled](https://zertechleba.github.io/drzak-toaletniho-papiru-1541/)**: otáčejte modelem, zatáhněte za papír, vyměňte roli nebo si přehrajte sestavení.
+
 ![Náhled držáku](docs/nahled.png)
 
 > **Návrh zatím nikdo nevytiskl.** Pevnost je jen spočítaná. Před použitím ho nechte zkontrolovat někým, kdo tomu rozumí.
@@ -37,7 +39,7 @@ Nástěnný držák toaletního papíru pro 3D tisk, inspirovaný disketovou mec
 | [`3mf/`](3mf) | rozložení na podložku 256 × 256 mm (Bambu Lab P1S), jedna barva |
 | [`step/`](step) | díly a celá sestava pro úpravy v CADu (Fusion, FreeCAD, Onshape…) |
 | [`zdroj/`](zdroj) | parametrický zdroj modelu v textovém formátu Partdown |
-| [`docs/`](docs) | návod a obrázky |
+| [`docs/`](docs) | návod, obrázky a interaktivní náhled (používá [three.js](https://threejs.org), licence MIT) |
 
 Všechno najednou stáhnete přes **Code → Download ZIP**.
 
