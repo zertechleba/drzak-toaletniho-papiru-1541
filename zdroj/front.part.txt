@@ -1,0 +1,46 @@
+partdown 2
+part "Čelo" {
+  use case = part("case.part")
+  material "PETG"
+  color "#d3c8ae"
+  made by print(walls: 3, infill: 20, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  param thick: length = 4 in 3..6 "Tloušťka čela"
+  let a = case.width / 2 - case.wall
+  let d = case.depth
+
+  // Deska s oknem pro tmavou mechaniku
+  sketch plate_plan on xz(d) {
+    plate = rect(case.width, case.height, center: [0, case.height / 2], corner: 4)
+    window = rect(150, 84, center: [0, 56], corner: 3)
+    outline = plate - window
+  }
+  plate = extrude(plate_plan, thick)
+  // Vybrání pro štítek
+  sketch badge_plan on plate.front { outline = rect(100, 18, center: [-28, 119]) }
+  badge_seat = cut(badge_plan, depth: 1)
+  // Zelená kontrolka
+  // why: patka je zapuštěná, jinak by při zvednutí čela narazila do stropu skříně
+  led_hole = hole(plate.back, at: [-66, 119], d: 6.2, counterbore_d: 9.6, counterbore_depth: 1.3)
+  // Háky: čelo se nasune shora za lišty ve skříni
+  let hook = [[a - 6.9, -d - 1], [a - 3.9, -d - 1], [a - 3.9, -d + 3.1], [a - 0.5, -d + 6.5], [a - 0.5, -d + 8], [a - 2, -d + 9.5], [a - 6.9, -d + 9.5]]
+  sketch low_hook on xy(20.5) {
+    right = polygon(hook)
+    outline = right + mirror(right, across: y)
+  }
+  low_hooks = extrude(low_hook, 22)
+  sketch high_hook on xy(90.5) {
+    right = polygon(hook)
+    outline = right + mirror(right, across: y)
+  }
+  high_hooks = extrude(high_hook, 21)
+  // Dorazy dosednou na spodní lišty a nesou váhu čela
+  sketch stop_plan on xy(42) {
+    right = polygon([[a - 6.9, -d - 1], [a - 0.5, -d - 1], [a - 0.5, -d + 8], [a - 2, -d + 9.5], [a - 6.9, -d + 9.5]])
+    outline = right + mirror(right, across: y)
+  }
+  stops = extrude(stop_plan, 5)
+  frame print_bed = place(plate.front, at: [0, 0])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

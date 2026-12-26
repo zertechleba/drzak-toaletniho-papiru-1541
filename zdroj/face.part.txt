@@ -1,0 +1,37 @@
+partdown 2
+part "Mechanika" {
+  use case = part("case.part")
+  use front = part("front.part")
+  material "PETG"
+  color "#3b332f"
+  made by print(walls: 3, infill: 15, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  param slot_w: length = 124 in 112..130 "Šířka štěrbiny"
+  param slot_h: length = 10 in 8..16 "Výška štěrbiny"
+  param proud: length = 2 in 0..4 "Přesah před čelo"
+  let back = case.depth - 2
+
+  // Lem, který drží zezadu o čelo
+  sketch flange_plan on xz(back) { outline = rect(155, 89, center: [0, 56], corner: 4) }
+  flange = extrude(flange_plan, 2)
+  // Tmavá deska procházející oknem čela
+  sketch plug_plan on xz(back) { outline = rect(149.4, 83.4, center: [0, 56], corner: 2.7) }
+  plug = extrude(plug_plan, 2 + front.thick + proud)
+  // Zahloubení kolem štěrbiny
+  sketch step_plan on plug.front { outline = rect(136, 25, center: [0, 57], corner: 2) }
+  step = cut(step_plan, depth: 1.5)
+  // Štěrbina na papír s výřezem pro prsty
+  sketch slot_plan on xz {
+    gap = rect(slot_w, slot_h, center: [0, 57], corner: 2)
+    finger = circle(d: 36, center: [0, 57 - slot_h / 2]) & rect(60, 40, center: [0, 57 - slot_h / 2 - 19])
+    outline = gap + finger
+  }
+  slot = cut(slot_plan)
+  // Otvory pro kontrolku a páčku
+  led_hole = hole(plug.front, at: [-60, 28], d: 6.2)
+  lever_hole = hole(plug.front, at: [0, 83], d: 8.4)
+  soft = chamfer(edges(plug.front, plug.sides), 0.8)
+  frame print_bed = place(flange.back, at: [0, 0])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

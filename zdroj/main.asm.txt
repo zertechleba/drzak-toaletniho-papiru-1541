@@ -1,0 +1,23 @@
+partdown 2
+assembly "Držák toaletního papíru 1541" {
+  use case = part("case.part")
+  use front = part("front.part")
+  use face = part("face.part")
+  use lever = part("lever.part")
+  use badge = part("badge.part")
+  use led_green = part("led_green.part")
+  use led_red = part("led_red.part")
+  use spindle = part("spindle.part")
+  use roll = part("roll.part")
+  joint case_at = fixed(world, case.origin, same_way: true)
+  // Čelo se zvedne o 23 mm a vyndá dopředu
+  joint lift = prismatic(case.origin, front.origin, same_way: true, limit: 0..23, at: 0)
+  joint face_at = fixed(front.origin, face.origin, same_way: true)
+  joint lever_at = fixed(face.origin, lever.origin, same_way: true)
+  joint badge_at = fixed(front.origin, badge.origin, same_way: true)
+  joint green_at = fixed(front.origin, led_green.origin, same_way: true)
+  joint red_at = fixed(face.origin, led_red.origin, same_way: true)
+  joint spindle_at = fixed(case.origin, spindle.origin, same_way: true)
+  joint roll_at = fixed(case.origin, roll.origin, same_way: true)
+  pose zvednute = [lift: 23]
+}

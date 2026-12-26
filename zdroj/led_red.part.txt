@@ -1,0 +1,18 @@
+partdown 2
+part "Červená kontrolka" {
+  use case = part("case.part")
+  use front = part("front.part")
+  use face = part("face.part")
+  material "PETG"
+  color "#c8322b"
+  made by print(walls: 3, infill: 100, supports: false)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  // Patka zezadu a válec skrz otvor
+  sketch foot_plan on xz(case.depth - 3) { outline = circle(d: 9, center: [-60, 28]) }
+  foot = extrude(foot_plan, 1)
+  sketch body_plan on xz(case.depth - 3) { outline = circle(d: 5.8, center: [-60, 28]) }
+  body = extrude(body_plan, front.thick + face.proud + 4.5)
+  dome = fillet(edges(body.front), 1.5)
+  frame print_bed = place(foot.back, at: [0, 0])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

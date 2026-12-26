@@ -1,0 +1,25 @@
+partdown 2
+part "Štítek 1541" {
+  use case = part("case.part")
+  use front = part("front.part")
+  material "PETG"
+  color "#5a4f48"
+  made by print(walls: 3, infill: 100, supports: false)
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  let y0 = case.depth + front.thick - 1
+
+  // Destička štítku
+  sketch plate_plan on xz(y0) { outline = rect(99.5, 17.5, center: [-28, 119]) }
+  plate = extrude(plate_plan, 1.6)
+  // Proužky a nápis vystupují, takže stačí vyměnit barvu filamentu ve výšce 1,6 mm
+  sketch letters on plate.front {
+    stripes = repeat(rect(12, 1.4, center: [-68, 113.4]), at: row(from: [0, 0], to: [0, 11.2], count: 5))
+    number = text("1541", height: 9.5, font: bold, at: [-58, 114.2])
+    line_a = text("SINGLE DRIVE", height: 4.2, font: bold, at: [-25, 120.4])
+    line_b = text("PAPER DISK", height: 4.2, font: bold, at: [-25, 113.4])
+  }
+  words = extrude(letters, 0.6)
+  color words.end "#efe6d0"
+  frame print_bed = place(plate.back, at: [0, 0])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

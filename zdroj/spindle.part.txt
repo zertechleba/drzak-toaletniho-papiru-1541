@@ -1,0 +1,26 @@
+partdown 2
+part "Hřídel" {
+  use case = part("case.part")
+  material "PETG"
+  color "#d3c8ae"
+  made by print(walls: 4, infill: 30, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+  param core_d: length = 20 in 16..30 "Průměr hřídele"
+  let y = -case.axis_y
+  let z = case.axis_z - 0.4
+  // Střed, na kterém visí role
+  sketch mid_plan on yz(-55) { outline = circle(d: core_d, center: [y, z]) }
+  middle = extrude(mid_plan, 110)
+  // Tenčí krčky, které sedí v ramenech
+  sketch neck_plan on yz(-66) { outline = circle(d: 12, center: [y, z]) }
+  necks = extrude(neck_plan, 132)
+  // Hlavy proti vysunutí do stran
+  sketch head_plan on yz(64) { outline = circle(d: core_d, center: [y, z]) }
+  head = extrude(head_plan, 9)
+  rim = chamfer(edges(head.right), 2)
+  other_head = mirror(head + rim, across: yz)
+  // Ploška pro tisk naležato bez podpor
+  flat = cut(below: xy(z - 5.6))
+  frame print_bed = place(origin: [0, y, z - 5.6], z: [0, 0, -1])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

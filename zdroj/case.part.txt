@@ -1,0 +1,65 @@
+partdown 2
+part "Skříň" {
+  material "PETG"
+  color "#d3c8ae"
+  made by print(walls: 3, infill: 20, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  param width: length = 180 in 176..200 "Šířka"
+  param height: length = 140 in 138..160 "Výška"
+  param depth: length = 134 in 134..150 "Hloubka skříně"
+  param wall: length = 2.4 in 2..4 "Tloušťka stěny"
+  param lid_up: length = 5 mm in 0..12 "Zesílení víka nahoru"
+  param back_t: length = 5 in 4..8 "Tloušťka zad"
+  param screw_d: length = 5 in 4..6 "Otvory pro vruty"
+  param axis_y: length = 68 in 66..72 "Osa role od zdi"
+  param axis_z: length = 78 in 76..80 "Výška osy"
+  let a = width / 2 - wall
+
+  // why: tenké víko by prasklo, když se o ně někdo opře; dovnitř není místo kvůli roli, proto je silnější směrem nahoru
+  // Vnější kvádr skříně s vyvýšeným víkem
+  sketch outer_plan on xz { outline = rect(width, height + lid_up, center: [0, (height + lid_up) / 2], corner: 4) }
+  box = extrude(outer_plan, depth)
+  // Dutina otevřená dopředu
+  sketch inner_plan on xz(depth) { outline = rect(width - 2 * wall, height - 2 * wall, center: [0, height / 2], corner: 1.6) }
+  room = cut(inner_plan, depth: depth - back_t)
+  // Drážka jako spára mezi víkem a dnem disketovky
+  sketch seam_plan on xz { grooves = polygon([[-width / 2 - 1, 101.8], [-width / 2 + 0.8, 100], [-width / 2 - 1, 98.2]]) + polygon([[width / 2 + 1, 101.8], [width / 2 - 0.8, 100], [width / 2 + 1, 98.2]]) }
+  seam = cut(seam_plan)
+  // Větrací štěrbiny nahoře
+  sketch top_vents on box.top { slots = repeat(slot(from: [0, -22], to: [0, -72], width: 4), at: row(from: [-42, 0], to: [42, 0], count: 8)) }
+  vents = cut(top_vents, depth: wall + lid_up + 1)
+  // Větrací štěrbiny po stranách
+  sketch side_vents on yz { slots = repeat(slot(from: [-22, 0], to: [-72, 0], width: 4), at: row(from: [0, 30], to: [0, 80], count: 6)) }
+  side_slots = cut(side_vents)
+  // why: pod lůžkem je 15 mm materiálu, protože tah papíru tu namáhá spoje vrstev
+  // why: horní část ramen pokračuje dopředu jako žebra pod víkem, mimo roli i dráhu hřídele
+  // Ramena, na kterých leží hřídel; vzadu srostlá se dnem i stropem, aby se neodtrhla od zad
+  sketch arm_plan on yz(56) {
+    arm = polygon([[-1, 1], [-48, 1], [-85, 52], [-85, axis_z + 2], [-axis_y + 7, axis_z + 2], [-axis_y + 11, axis_z + 14], [-axis_y + 18, height - 28], [-depth + 8, height - 24], [-depth + 8, height - 1], [-1, height - 1]])
+    seat = circle(d: 12.8, center: [-axis_y, axis_z])
+    mouth = rect(12.8, 20, center: [-axis_y, axis_z + 10])
+    outline = arm - seat - mouth
+  }
+  arm = extrude(arm_plan, 7)
+  other_arm = mirror(arm, across: yz)
+  // Klínové lišty, za které se zavěsí čelo
+  sketch ridge_plan on xy(20) {
+    right = polygon([[a + 1, -depth], [a, -depth], [a - 3.5, -depth + 1], [a - 3.5, -depth + 3], [a, -depth + 6.5], [a + 1, -depth + 6.5]])
+    outline = right + mirror(right, across: y)
+  }
+  low_ridges = extrude(ridge_plan, 22)
+  sketch ridge_plan_high on xy(90) {
+    right = polygon([[a + 1, -depth], [a, -depth], [a - 3.5, -depth + 1], [a - 3.5, -depth + 3], [a, -depth + 6.5], [a + 1, -depth + 6.5]])
+    outline = right + mirror(right, across: y)
+  }
+  high_ridges = extrude(ridge_plan_high, 22)
+  // Čtyři vruty do zdi se zapuštěnou hlavou
+  screws = hole(room.floor, at: grid(center: [0, 70], count: [2, 2], step: [146, 96]), d: screw_d, countersink_d: 10.4)
+
+  // Výřez ve dně: prsty jím zespodu nadzvednou čelo
+  sketch scoop_plan on xy { outline = round(rect(60, 36, center: [0, -depth]), 17) }
+  scoop = cut(scoop_plan, depth: 10, from: -5)
+  frame print_bed = place(box.back, at: [0, 0])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

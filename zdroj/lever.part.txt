@@ -1,0 +1,21 @@
+partdown 2
+part "Páčka" {
+  use case = part("case.part")
+  use front = part("front.part")
+  use face = part("face.part")
+  material "PETG"
+  color "#2a2523"
+  made by print(walls: 3, infill: 30, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+  let y0 = case.depth + front.thick + face.proud
+
+  // Čep do otvoru v mechanice
+  sketch peg_plan on xz(y0 - 6) { outline = circle(d: 8, center: [0, 83]) }
+  peg = extrude(peg_plan, 7)
+  // Páčka v poloze otevřeno
+  sketch bar_plan on xz(y0) { outline = slot(from: [-22, 83], to: [22, 83], width: 11) + circle(d: 17, center: [0, 83]) }
+  bar = extrude(bar_plan, 7)
+  edge = chamfer(edges(bar.front), 0.8)
+  frame print_bed = place(bar.front, at: [0, 0])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
