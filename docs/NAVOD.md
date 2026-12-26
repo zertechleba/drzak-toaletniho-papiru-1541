@@ -1,3 +1,5 @@
+**Česky** | [English](GUIDE.md)
+
 # Návod: držák toaletního papíru 1541
 
 Návrh zatím nikdo nevytiskl. Začněte malými díly a vyzkoušejte, jak pasují, než pustíte velkou skříň.

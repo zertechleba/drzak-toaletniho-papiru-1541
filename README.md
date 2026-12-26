@@ -1,3 +1,5 @@
+**Česky** | [English](README.en.md)
+
 # Držák toaletního papíru 1541
 
 Nástěnný držák toaletního papíru pro 3D tisk, inspirovaný disketovou mechanikou 1541 k počítači Commodore 64. Papír vyjíždí štěrbinou na disketu.
